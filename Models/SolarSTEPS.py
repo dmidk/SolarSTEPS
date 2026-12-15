@@ -121,7 +121,7 @@ class SolarSTEPS(object):
             gamma = np.empty((self.n_cascade_levels, self.ar_order))
             phi = np.empty((self.n_cascade_levels, self.ar_order + 1))
             compute_phi = autoregression.estimate_ar_params_yw
-            ar_win_size = np.empty(self.n_cascade_levels) + np.inf
+            ar_win_size = np.full(self.n_cascade_levels, np.inf)
 
         if self.noise_method == 'local-SSFT':
             variance_mat = generic_filter(input_maps[-1],
